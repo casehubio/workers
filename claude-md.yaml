@@ -1,4 +1,5 @@
 name: casehub-workers
+description: "Worker transport backends — thin protocol wrappers for HTTP, Camel, MCP, K8s, GitHub Actions, Script dispatch with fault pipeline"
 github: casehubio/workers
 work_tracking: true
 routing:
@@ -46,6 +47,18 @@ documentation_index:
 - topic: Fault handling consumer guide
   document: docs/guides/consumer-guide.md
   section: §Fault Handling
+- topic: BindingName correlation
+  document: docs/guides/contributor-guide.md
+  section: §BindingName Correlation
+- topic: '@WorkerBackend qualifier'
+  document: docs/guides/contributor-guide.md
+  section: §'@WorkerBackend Qualifier'
+- topic: Callback security
+  document: docs/guides/contributor-guide.md
+  section: §Callback Security
+- topic: Async completion
+  document: docs/guides/consumer-guide.md
+  section: §Async Completion
 build:
   commands:
   - mvn --batch-mode install
@@ -60,8 +73,7 @@ repo_sections:
 
     in the case instance or external system.
 
-
-    ---'
+    '
 critical_gotchas:
 - '**`workers-testing` is never compile or runtime scope** — test only. Putting it at compile scope silently adds mock workers
   to production.'

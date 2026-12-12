@@ -9,7 +9,7 @@
 
 ## CaseHub Platform Context
 
-**This repo:** Worker transport backends (HTTP, Camel, MCP, K8s, GitHub Actions, Script)
+**This repo:** Worker transport backends — thin protocol wrappers for HTTP, Camel, MCP, K8s, GitHub Actions, Script dispatch with fault pipeline
 
 **CaseHub** is a 31-repo Quarkus/Java platform for accountable multi-agent AI systems.
 Four tiers:
@@ -89,6 +89,10 @@ check for an active issue. If none, run issue-workflow Phase 1 first.
 | Consumer APIs (WorkerRuntime, dispatch, capability tags) | `docs/guides/consumer-guide.md` | §Key Consumer APIs |
 | Per-backend configuration | `docs/guides/consumer-guide.md` | §Dispatch Mechanisms |
 | Fault handling consumer guide | `docs/guides/consumer-guide.md` | §Fault Handling |
+| BindingName correlation | `docs/guides/contributor-guide.md` | §BindingName Correlation |
+| @WorkerBackend qualifier | `docs/guides/contributor-guide.md` | §'@WorkerBackend Qualifier' |
+| Callback security | `docs/guides/contributor-guide.md` | §Callback Security |
+| Async completion | `docs/guides/consumer-guide.md` | §Async Completion |
 
 ---
 
@@ -111,7 +115,6 @@ Thin wrappers — each worker module translates a CaseHub case step dispatch int
 target runtime's protocol. No domain logic here. Workers are stateless — all state
 in the case instance or external system.
 
----
 
 ---
 
