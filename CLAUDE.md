@@ -1,13 +1,24 @@
+<!-- GENERATED FILE — do not edit directly.
+     Edit claude-md.yaml in this repo + platform.yaml in parent,
+     then run: python3 ../parent/docs/claude-md/generate.py
+     Source: docs/claude-md/template.md + platform.yaml + claude-md.yaml -->
+
 # CLAUDE.md
 
 **Name:** casehub-workers
 
 ## CaseHub Platform Context
 
-This repo is one of 31 in the CaseHub platform — a multi-repo Quarkus/Java
-infrastructure stack for accountable multi-agent AI systems. You are working
-in ONE repo. Other repos own adjacent capabilities. Before designing anything,
-check what already exists and where boundaries are.
+**This repo:** Worker transport backends (HTTP, Camel, MCP, K8s, GitHub Actions, Script)
+
+**CaseHub** is a 31-repo Quarkus/Java platform for accountable multi-agent AI systems.
+Four tiers:
+- **Foundation:** platform, ledger, work, qhorus, eidos, neocortex, connectors, worker, ras, desiredstate, iot, pages, mosaic
+- **Orchestration:** engine
+- **Integration:** agency, claudony, workers, openclaw, ops, chat-app, casehub-langchain4j
+- **Applications:** aml, clinical, devtown, life, drafthouse, quarkmind, soc, fsitrading, scaffold
+
+This repo sits in the **integration** tier.
 
 **Pre-release discipline:**
 - Best design is paramount — APIs can change across repos. No backward compatibility constraints.
@@ -40,8 +51,6 @@ CI syncs local guides into parent's copies automatically.
 
 **Type:** java
 
-**Tier:** Integration — worker implementations for 7 transport backends.
-
 ---
 
 ## Work Tracking
@@ -49,20 +58,21 @@ CI syncs local guides into parent's copies automatically.
 **Issue tracking:** enabled
 **Repository:** casehubio/workers
 
-All commits reference an issue — `Refs #N` or `Closes #N`.
+All commits reference an issue — `Refs #N` or `Closes #N`. Before implementation,
+check for an active issue. If none, run issue-workflow Phase 1 first.
 
 ---
 
 ## Routing
 
-| Artifact   | Destination | Notes |
-|------------|-------------|-------|
-| adr        | project     | `docs/adr/` |
-| specs      | project     | `docs/specs/` |
-| blog       | project     | `docs/blog/` — promoted at work end |
-| plans      | workspace   | |
-| design     | project     | `ARC42STORIES.MD` at project root |
-| handover   | workspace   | |
+| Artifact | Destination | Notes |
+|----------|-------------|-------|
+| adr | project | `docs/adr/` |
+| specs | project | `docs/specs/` |
+| blog | project | `docs/blog/` — promoted at work end |
+| plans | workspace |  |
+| design | project | `ARC42STORIES.MD` at project root |
+| handover | workspace |  |
 
 ---
 
@@ -91,6 +101,8 @@ mvn --batch-mode deploy -DskipTests   # CI only
 
 **Use `mvn` not `./mvnw`** — wrapper not configured.
 
+**Versions:** Quarkus `3.39.3`, casehub `0.4-SNAPSHOT`. Bump together across all repos.
+
 ---
 
 ## Design Philosophy
@@ -101,7 +113,11 @@ in the case instance or external system.
 
 ---
 
+---
+
 ## Critical Gotchas
+
+These cause silent failures — read before making changes in the relevant area.
 
 - **`workers-testing` is never compile or runtime scope** — test only. Putting it at compile scope silently adds mock workers to production.
 - **Worker faults fire on worker-specific addresses, NOT `WORKFLOW_EXECUTION_FAILED`.** Quartz listens on the latter and would double-process.
@@ -115,8 +131,8 @@ in the case instance or external system.
 
 ## IntelliJ MCP Tools
 
-Two servers available: `mcp__intellij__*` and `mcp__intellij-index__*`. Prefer
-IntelliJ over Bash for all code navigation. Check availability at session start.
+Two servers available: `mcp__intellij__*` and `mcp__intellij-index__*`. Prefer IntelliJ over Bash for all code navigation. Check availability at session start.
+
 
 ---
 

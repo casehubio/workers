@@ -1,0 +1,78 @@
+name: casehub-workers
+github: casehubio/workers
+work_tracking: true
+routing:
+- artifact: adr
+  destination: project
+  notes: '`docs/adr/`'
+- artifact: specs
+  destination: project
+  notes: '`docs/specs/`'
+- artifact: blog
+  destination: project
+  notes: '`docs/blog/` — promoted at work end'
+- artifact: plans
+  destination: workspace
+- artifact: design
+  destination: project
+  notes: '`ARC42STORIES.MD` at project root'
+- artifact: handover
+  destination: workspace
+documentation_index:
+- topic: Module architecture pattern
+  document: docs/guides/contributor-guide.md
+  section: §Module Architecture Pattern
+- topic: Fault pipeline architecture
+  document: docs/guides/contributor-guide.md
+  section: §Fault Pipeline Architecture
+- topic: Completion path
+  document: docs/guides/contributor-guide.md
+  section: §Completion Path
+- topic: EndpointRegistry resolution
+  document: docs/guides/contributor-guide.md
+  section: §EndpointRegistry Resolution
+- topic: Per-module details (HTTP, Camel, MCP, K8s, Script, Scenario)
+  document: docs/guides/contributor-guide.md
+  section: §Module Details
+- topic: Key invariants
+  document: docs/guides/contributor-guide.md
+  section: §Key Invariants
+- topic: Consumer APIs (WorkerRuntime, dispatch, capability tags)
+  document: docs/guides/consumer-guide.md
+  section: §Key Consumer APIs
+- topic: Per-backend configuration
+  document: docs/guides/consumer-guide.md
+  section: §Dispatch Mechanisms
+- topic: Fault handling consumer guide
+  document: docs/guides/consumer-guide.md
+  section: §Fault Handling
+build:
+  commands:
+  - mvn --batch-mode install
+  - 'mvn --batch-mode deploy -DskipTests   # CI only'
+  notes:
+  - '**Use `mvn` not `./mvnw`** — wrapper not configured.'
+repo_sections:
+- title: Design Philosophy
+  content: 'Thin wrappers — each worker module translates a CaseHub case step dispatch into the
+
+    target runtime''s protocol. No domain logic here. Workers are stateless — all state
+
+    in the case instance or external system.
+
+
+    ---'
+critical_gotchas:
+- '**`workers-testing` is never compile or runtime scope** — test only. Putting it at compile scope silently adds mock workers
+  to production.'
+- '**Worker faults fire on worker-specific addresses, NOT `WORKFLOW_EXECUTION_FAILED`.** Quartz listens on the latter and
+  would double-process.'
+- '**Completion uses `eventBus.publish()`, never `request()`.** Two consumers exist — `publish()` delivers to both.'
+- '**MCP 404 with active session ID is retryable** (session expired). 404 without session is permanent.'
+- '**Script timeout is permanent** (not retryable) — subprocess that burned full timeout will timeout again.'
+- '**K8s `backoffLimit` defaults to 0** — CaseHub''s fault pipeline owns retry logic. Setting `backoffLimit > 0` duplicates
+  retries.'
+- '**All `WorkerExecutionManager` implementations must be `@WorkerBackend @Priority(10)`** — missing qualifier means the composite
+  manager silently skips the backend.'
+repo_key: workers
+project_type: java
