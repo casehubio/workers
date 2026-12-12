@@ -309,7 +309,7 @@ Key implementation details:
 
 ## Current State
 
-- All 8 modules (common, http, camel, github-actions, mcp, script, k8s, testing) on main with tests
+- All 9 modules (common, http, camel, github-actions, mcp, script, k8s, scenario, testing) on main with tests
 - Consistent four-class pattern across all dispatch modules (Runtime, Resolver, ExecutionManager, FaultEventHandler)
 - `@WorkerBackend` qualifier enables CDI-based dynamic dispatch
 - MCP module supports Streamable HTTP transport with configurable `tools/list` discovery (`discovery=auto|manual`)
